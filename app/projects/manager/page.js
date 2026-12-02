@@ -1,10 +1,10 @@
-"use client";
-
-import ProjectBox from "./ProjectBox";
+import ProjectBox from "../ProjectBox";
 import Link from "next/link";
 import DarkMode from "./../../_component/DarkMode";
 
-export default function Manger() {
+export const metadata = {title: "Product Management"};
+
+export default function Manager() {
     const websites = [
         {
             title: (
@@ -121,13 +121,6 @@ export default function Manger() {
                     Furthermore, I led several PoCs to integrate AR technology for enhanced remote assistance.
                 </>
             ),
-            addContent: (
-                <>
-                    <Link href="https://vccs2.hmc.co.kr/mris/" style={{color: "rgb(0, 0, 255)"}}>
-                        https://vccs2.hmc.co.kr/mris
-                    </Link>
-                </>
-            ),
         },
     ];
 
@@ -135,14 +128,12 @@ export default function Manger() {
         <div className="flex bg-accent-beige text-foreground dark:bg-accent-charcoal dark:text-foreground-dark">
             {/* 좌측 버튼 */}
             <div className="hidden sm:flex flex-col w-1/4 items-center relative">
-                <div className="flex items-center p-2 absolute left-0 top-0">
+                <div className="hidden lg:flex items-center p-2 absolute left-0 top-0">
                     <span className="text-lg pr-2">Dark Mode </span> <DarkMode />
                 </div>
                 <div className="hidden sm:flex flex-col w-1/4 items-center pt-20 gap-4">
-                    <Link href="/projects/full">
-                        <button className="round" role="button">
-                            &lt;
-                        </button>
+                    <Link href="/projects/full" className="round" aria-label="Previous projects page">
+                        &lt;
                     </Link>
                 </div>
             </div>
@@ -150,9 +141,9 @@ export default function Manger() {
             {/* 가운데 콘텐츠 */}
             <div className="w-full max-w-[800px] mx-auto">
                 <div className="flex items-center justify-center font-bold text-xxl pt-12 pb-10">
-                    <div className="font-xxl w-5 h-5 bg-accent-blue dark:bg-accent-darkwhite mr-3"></div>Product Manager
+                    <div className="w-5 h-5 bg-accent-blue dark:bg-accent-darkwhite mr-3"></div>Product Manager
                 </div>
-                <div className="font-plus text-center p-4 pb-10">
+                <div className="text-plus text-center p-4 pb-10">
                     My career began in smart factory manufacturing, where I managed complex quality systems as a Product
                     Manager. This role was pivotal in mastering stakeholder coordination and operational strategy. By
                     extensively testing hypotheses and building end-to-end systems from the ground up, I gained
@@ -170,10 +161,8 @@ export default function Manger() {
 
             {/* 우측 버튼 */}
             <div className="hidden sm:flex flex-col w-1/4 pt-20 gap-4 items-center">
-                <Link href="/projects/ai">
-                    <button className="round" role="button">
-                        &gt;
-                    </button>
+                <Link href="/projects/ai" className="round" aria-label="Next projects page">
+                    &gt;
                 </Link>
             </div>
         </div>

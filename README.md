@@ -1,36 +1,39 @@
-This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# leo-na.com
 
-## Getting Started
+Personal portfolio of Leo Na, live at [www.leo-na.com](https://www.leo-na.com).
 
-First, run the development server:
+Built with Next.js (App Router), React and Tailwind CSS, and deployed on Vercel.
+
+## Pages
+
+| Route               | Content                                       |
+| ------------------- | --------------------------------------------- |
+| `/`                 | About me                                      |
+| `/resume`           | Work experience, skills and education         |
+| `/projects/ai`      | AI and robotics projects                      |
+| `/projects/full`    | Full-stack projects                           |
+| `/projects/manager` | Product management projects                   |
+| `/ledger`           | Proxied to a separate app (`next.config.mjs`) |
+
+## Development
+
+Requires Node.js 20.9 or later.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev      # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+| Command              | What it does                 |
+| -------------------- | ---------------------------- |
+| `npm run build`      | Production build             |
+| `npm run start`      | Serve the production build   |
+| `npm run lint`       | ESLint                       |
+| `npm run format`     | Prettier check on `app/`     |
+| `npm run format:fix` | Prettier write on `app/`     |
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+## Notes
 
-This project uses [`next/font`](https://nextjs.org/docs/basic-features/font-optimization) to automatically optimize and load Inter, a custom Google Font.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
+- Dark mode is the `dark` class on `<html>`. An inline script in `app/layout.js` applies the saved or system
+  preference before first paint, and `app/_component/DarkMode.jsx` toggles and saves it.
+- The link preview image is generated at build time by `app/opengraph-image.js`.

@@ -1,17 +1,14 @@
-"use client";
-
-import React from "react";
 import Link from "next/link";
 import {FaLinkedin, FaGithub} from "react-icons/fa";
 import Image from "next/image";
 import DarkMode from "./_component/DarkMode";
-import {RESUME_URL} from "./resume/page";
+import {RESUME_URL} from "./constants";
 
 export default function Home() {
     return (
-        <section className="flex flex-col sm:flex-row min-h-screen relative bg-background text-foreground dark:bg-background-dark dark:text-foreground-dark ">
-            {/* 좌측 베이지색 영역 (모바일에서는 숨김) */}
-            <div className="hidden sm:flex w-1/3 flex-col bg-accent-beige dark:bg-accent-charcoal relative">
+        <section className="flex flex-col lg:flex-row min-h-screen relative bg-background text-foreground dark:bg-background-dark dark:text-foreground-dark ">
+            {/* 좌측 베이지색 영역 (lg 미만에서는 숨김) */}
+            <div className="hidden lg:flex w-1/3 flex-col bg-accent-beige dark:bg-accent-charcoal relative">
                 <div className="flex items-center p-3">
                     <span className="text-lg p-2">Dark Mode </span> <DarkMode />
                 </div>
@@ -20,19 +17,10 @@ export default function Home() {
             {/* 컨텐츠 영역 베이지색 외 전체 */}
             <div className="flex-1 flex flex-col gap-8 p-8 sm:p-20 relative">
                 {/* 프로필 카드 */}
-                <div
-                    className="bg-accent-brightbeige dark:bg-accent-lightgray flex flex-col items-center mx-auto sm:absolute sm:left-[0%] sm:top-[11%] sm:translate-x-[-90%]"
-                    style={{width: "min(300px, 40%)", minWidth: "300px"}}
-                >
+                <div className="bg-accent-brightbeige dark:bg-accent-lightgray flex flex-col items-center mx-auto w-[300px] max-w-full lg:absolute lg:left-[0%] lg:top-[11%] lg:translate-x-[-90%]">
                     <div className="h-[90%] flex flex-col items-center">
                         <div className="w-40 h-40 rounded-full overflow-hidden mx-auto mt-8 relative">
-                            <Image
-                                src="/my_pic.jpg"
-                                alt="my picture"
-                                className="object-cover"
-                                fill
-                                sizes="(max-width: 640px) 100vw, 300px"
-                            />
+                            <Image src="/my_pic.jpg" alt="my picture" className="object-cover" fill sizes="160px" />
                         </div>
                         <div className="text-xxl font-bold pt-5 pb-3">Leo Na</div>
                         <div className="w-12 h-0.5 bg-accent-blue dark:bg-white"></div>
@@ -41,7 +29,7 @@ export default function Home() {
                     {/* 프로필 하단 아이콘 섹션 */}
                     <div className="h-[10%] bg-white dark:bg-black w-full flex justify-center items-center gap-4 py-4">
                         <a
-                            href="https://www.linkedin.com/in/ycna/"
+                            href="https://www.linkedin.com/in/leona-dev/"
                             target="_blank"
                             rel="noopener noreferrer"
                             className="hover:text-accent-blue"
@@ -63,17 +51,21 @@ export default function Home() {
                 <div className="flex flex-col gap-8">
                     {/* Hey There! + 버튼 */}
                     <div className="flex flex-col items-start">
-                        <div className="text-extra font-bold">
+                        {/* 27vw keeps "There!" inside a 320px screen; from 371px up it is the full 100px. */}
+                        <div className="text-[length:min(100px,27vw)] leading-[1.1] font-bold">
                             Hey <br /> There!
                         </div>
                         <div className="flex gap-10 mt-4">
-                            <Link href={RESUME_URL}>
-                                <button className="button button-res" role="button">
-                                    RESUME
-                                </button>
-                            </Link>
-                            <Link href="/projects/ai">
-                                <button className="button button-prj">PROJECTS</button>
+                            <a
+                                href={RESUME_URL}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="button button-res"
+                            >
+                                RESUME
+                            </a>
+                            <Link href="/projects/ai" className="button button-prj">
+                                PROJECTS
                             </Link>
                         </div>
                     </div>
@@ -94,11 +86,13 @@ export default function Home() {
 
                         <p>
                             After earning a <strong>Master's degree in Computer Science</strong> from UW–Madison, I led
-                            a robotics team to a <strong>3rd-place</strong> finish at the <strong>RoboCup</strong>{" "}
-                            Standard Platform League, developing real-time{" "}
-                            <strong>perception and planning systems in C++</strong>. Today, I build production-grade{" "}
-                            <strong>autonomous AI agents</strong> using <strong>LLMs and multi-agent workflows</strong>{" "}
-                            (LangGraph) to automate real estate lead qualification, follow-ups, and agent workflows.
+                            a robotics team to a <strong>3rd-place</strong> finish in the <strong>RoboCup</strong> 2023
+                            Standard Platform League Challenge Shield, developing real-time{" "}
+                            <strong>perception and planning systems in C++</strong>. At AptAmigo, I built
+                            production-grade <strong>autonomous AI agents</strong> using{" "}
+                            <strong>LLMs and multi-agent workflows</strong> (LangGraph) to automate real estate lead
+                            qualification, follow-ups, and agent workflows. Today, at Pirros, I build{" "}
+                            <strong>AI that reviews construction drawings</strong>.
                         </p>
 
                         <p>

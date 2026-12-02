@@ -8,13 +8,10 @@
     --foreground-light: #000000;
     --foreground-dark: #ffffff;
     --accent-blue: #003fcc;
-    --accent-darkblue: "#B0B3B8";
-    --accent-darkwhite: "#3e3e42";
 }
 
 body {
     margin: 0;
-    font-family: "Inter", sans-serif; /* 전역 폰트 */
     font-size: 17px; /* 기본 폰트 크기 */
     font-weight: 400;
     background-color: var(--background-light); /* 기본 배경색 */
@@ -31,10 +28,11 @@ body {
 }
 
 .button {
+    display: inline-block;
+    text-align: center;
     font-size: 14px;
     padding: 5px 5px;
     border-radius: 15px;
-    font-weight: semibold;
     color: white;
     user-select: none;
     cursor: pointer;
@@ -68,7 +66,10 @@ body {
     border: 2px solid black;
 }
 
-button.round {
+.round {
+    display: flex;
+    align-items: center;
+    justify-content: center;
     background-color: #be5b47;
     color: white;
     border: none;
@@ -80,14 +81,14 @@ button.round {
     cursor: pointer;
     transition: all 0.2s ease;
 }
-button.round:hover {
+.round:hover {
     background-color: #c26754;
 }
-.dark button.round {
+.dark .round {
     background-color: #3e3e42;
 }
 
-button.round:active {
+.round:active {
     box-shadow: 0 0 2px darkslategray;
     transform: translateY(2px);
 }

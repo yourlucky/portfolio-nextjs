@@ -1,18 +1,28 @@
-"use client";
-
 import Link from "next/link";
 import ResumeBox from "./ResumeBox";
 import EducationBox from "./EducationBox";
 import DarkMode from "./../_component/DarkMode";
+import {RESUME_URL} from "../constants";
 
-export const RESUME_URL = "https://drive.google.com/file/d/16P3ayjtDnjIZzkn3hfur2DDUuIqiKrVl";
+export const metadata = {title: "Resume"};
 
 export default function Resume() {
     const experiences = [
         {
-            period: "2024 - Present",
+            period: "2026 - Present",
+            position: "AI Engineer",
+            company: "Pirros",
+            location: "Los Angeles, CA",
+            logoSrc: "/pirros_logo.svg",
+            description: [
+                "• AI Drawing Review: Build the QA/QC pipeline that reviews construction drawing sets with LLMs and deterministic detectors, flagging broken references and conflicts with codes and firm standards.",
+                "• Evals & Reliability: Build the evaluations and production measurements that decide which model and rule changes ship.",
+            ],
+        },
+        {
+            period: "2024 - 2026",
             position: "Software Engineer",
-            company: "Aptamigo",
+            company: "AptAmigo",
             location: "Chicago, IL",
             logoSrc: "/Aptamigo.jpg",
             description: [
@@ -87,26 +97,27 @@ export default function Resume() {
         <div className="w-full min-h-screen bg-accent-beige text-foreground dark:bg-accent-charcoal dark:text-foreground-dark relative">
             <div className="max-w-[800px] mx-auto">
                 <div className="">
-                    <div className="absolute left-0 top-0  flex items-center sm:justify-start p-3">
-                        <span className="text-lg p-2 hidden sm:inline">Dark Mode </span>
-                        <div className="hidden sm:flex">
-                            <DarkMode />
-                        </div>
+                    <div className="absolute left-0 top-0 hidden lg:flex items-center p-3">
+                        <span className="text-lg p-2">Dark Mode </span>
+                        <DarkMode />
                     </div>
                     <div className="flex items-center justify-center pt-12 pb-10 text-xxl font-bold ">
                         <div className="w-5 h-5 bg-accent-blue dark:bg-accent-darkwhite mr-3"></div>Resume
                     </div>
-                    <div className="flex items-center justify-between px-2 p-8 xs:text-lg text-plus font-bold">
+                    <div className="flex flex-wrap gap-y-3 items-center justify-between px-2 p-8 xs:text-lg text-plus font-bold">
                         <div className="flex-1">Work Experience</div>
                         <div className="flex gap-3">
-                            <Link href="/projects/ai">
-                                <button className="button button-rs" role="button">
-                                    View Projects
-                                </button>
+                            <Link href="/projects/ai" className="button button-rs">
+                                View Projects
                             </Link>
-                            <Link href={RESUME_URL}>
-                                <button className="button button-rs button-rs-pdf">PDF Download</button>
-                            </Link>
+                            <a
+                                href={RESUME_URL}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="button button-rs button-rs-pdf"
+                            >
+                                View PDF
+                            </a>
                         </div>
                     </div>
                     {experiences.map((experienceObj, index) => (

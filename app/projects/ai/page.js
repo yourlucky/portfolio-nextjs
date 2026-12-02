@@ -1,9 +1,8 @@
-"use client";
-
-import ProjectBox from "./ProjectBox";
-import ProjectUBox from "./ProjectUBox";
+import ProjectBox from "../ProjectBox";
 import DarkMode from "./../../_component/DarkMode";
 import Link from "next/link";
+
+export const metadata = {title: "AI Projects"};
 
 export default function AiProject() {
     const chatbot = [
@@ -32,17 +31,17 @@ export default function AiProject() {
             ],
             content: (
                 <>
-                    As a founding member of the BuckyBots team, I led the software development for the Nao robot
+                    As a founding member of the BadgerBots team, I led the software development for the Nao robot
                     platform from the ground up. To overcome the data scarcity and time constraints of physical robot
                     training, I engineered a high-speed simulation environment using PyGame. This Digital Twin approach
                     enabled data acquisition at 500 samples per second—roughly 2,500 times faster than physical
-                    hardware—accelerating the development of robust reinforcementSim2Realreinforcement learning models.
+                    hardware—accelerating the development of robust Sim2Real reinforcement learning models.
                     <br />
                     <br />
                     My technical contributions spanned the entire robotics stack: utilizing OpenCV for real-time
-                    perception of balls and field markers, implementing table-Baselines3 for behavioral planning, and
-                    optimizing robot gait and control in C++based on the B-Human framework. These efforts culminated in
-                    securing 3rd place in the Standard Platform League at RoboCup 2023 in France.
+                    perception of balls and field markers, implementing Stable-Baselines3 for behavioral planning, and
+                    optimizing robot gait and control in C++ based on the B-Human framework. These efforts culminated in
+                    securing 3rd place in the Standard Platform League Challenge Shield at RoboCup 2023 in France.
                 </>
             ),
             addContent: (
@@ -51,7 +50,9 @@ export default function AiProject() {
                     <div>Perception : ball/field recognition (OpenCV)</div>
                     <div>Planning : optimize path (Sim2Real, stablebaseline)</div>
                     <div>Control : robot movements (C++, B-human)</div>
-                    <div className="font-bold py-3">Secured 3rd place at RoboCup 2023 in France </div>
+                    <div className="font-bold py-3">
+                        Secured 3rd place in the SPL Challenge Shield at RoboCup 2023 in France{" "}
+                    </div>
 
                     <Link
                         href="https://spl.robocup.org/wp-content/uploads/SPL2023_TDP_BadgerBots.pdf"
@@ -66,7 +67,7 @@ export default function AiProject() {
             title: (
                 <>
                     IoT Control system
-                    <br /> <div className="font-sm px-2">: from sensor to the web</div>
+                    <br /> <div className="text-sm px-2">: from sensor to the web</div>
                 </>
             ),
             role: "Hobby",
@@ -95,14 +96,12 @@ export default function AiProject() {
         <div className="flex bg-accent-beige text-foreground dark:bg-accent-charcoal dark:text-foreground-dark">
             {/* 좌측 버튼 */}
             <div className="hidden sm:flex flex-col w-1/4 items-center relative">
-                <div className="flex items-center p-2 absolute left-0 top-0">
+                <div className="hidden lg:flex items-center p-2 absolute left-0 top-0">
                     <span className="text-lg pr-2">Dark Mode </span> <DarkMode />
                 </div>
                 <div className="hidden sm:flex flex-col w-1/4 items-center pt-20 gap-4">
-                    <Link href="/projects/manager">
-                        <button className="round" role="button">
-                            &lt;
-                        </button>
+                    <Link href="/projects/manager" className="round" aria-label="Previous projects page">
+                        &lt;
                     </Link>
                 </div>
             </div>
@@ -110,10 +109,9 @@ export default function AiProject() {
             {/* 가운데 콘텐츠 */}
             <div className="w-full max-w-[800px] mx-auto">
                 <div className="flex items-center justify-center font-bold text-xxl pt-12 pb-10">
-                    <div className="font-xxl w-5 h-5 bg-accent-blue dark:bg-accent-darkwhite mr-3"></div>Implementing
-                    with AI
+                    <div className="w-5 h-5 bg-accent-blue dark:bg-accent-darkwhite mr-3"></div>Implementing with AI
                 </div>
-                <div className="font-plus text-center p-4 pb-10">
+                <div className="text-plus text-center p-4 pb-10">
                     Driven by a deep passion for exploring and implementing emerging technologies, my journey into AI
                     began with the complex challenges of autonomous robot soccer. This foundation naturally evolved into
                     a broader expertise in IoT sensor integration and advanced machine learning architectures.
@@ -131,17 +129,15 @@ export default function AiProject() {
 
                 {soccerbot.map((projObj, index) => (
                     <div key={index} className="mb-10">
-                        <ProjectUBox {...projObj} />
+                        <ProjectBox {...projObj} />
                     </div>
                 ))}
             </div>
 
             {/* 우측 버튼 */}
             <div className="hidden sm:flex flex-col w-1/4 pt-20 gap-4 items-center">
-                <Link href="/projects/full">
-                    <button className="round" role="button">
-                        &gt;
-                    </button>
+                <Link href="/projects/full" className="round" aria-label="Next projects page">
+                    &gt;
                 </Link>
             </div>
         </div>
